@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine 💘</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        text-align: center;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(to bottom right, #ffb6c1, #ff69b4);
+        overflow: hidden;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+    }
+
+    h1 {
+        color: white;
+        font-size: 28px;
+        padding: 20px;
+        z-index: 2;
+    }
+
+    .buttons {
+        position: relative;
+        margin-top: 20px;
+        z-index: 2;
+    }
+
+    button {
+        padding: 12px 25px;
+        font-size: 18px;
+        margin: 10px;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .yes { background-color: #ff1493; color: white; }
+    .no {
+        background-color: #555;
+        color: white;
+        position: absolute;
+    }
+
+    /* Floating hearts */
+    .heart {
+        position: absolute;
+        font-size: 20px;
+        animation: float 6s linear infinite;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(100vh); opacity: 1; }
+        100% { transform: translateY(-10vh); opacity: 0; }
+    }
+
+    /* Firework particles */
+    .particle {
+        position: absolute;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        animation: explode 1s ease-out forwards;
+    }
+
+    @keyframes explode {
+        to {
+            transform: translate(var(--x), var(--y));
+            opacity: 0;
+        }
+    }
+
+    /* Ring animation */
+    .ring {
+        font-size: 80px;
+        animation: pop 1s ease forwards;
+    }
+
+    @keyframes pop {
+        0% { transform: scale(0); }
+        100% { transform: scale(1); }
+    }
+
+    /* Gift Popup */
+    .popup {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: white;
+        padding: 25px;
+        border-radius: 15px;
+        display: none;
+        z-index: 5;
+        box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    }
+
+    .popup button {
+        background: #ff1493;
+        color: white;
+        margin-top: 10px;
+    }
+
+</style>
+</head>
+
+<body>
+
+<h1 id="question">Will you be my Valentine? 💖</h1>
+
+<div class="buttons" id="buttons">
+    <button class="yes" onclick="sayYes()">Yes 💕</button>
+    <button class="no" id="noBtn" onmouseover="moveNo()" ontouchstart="moveNo()">No 😏</button>
+</div>
+
+<!-- Proposal Ring -->
+<div id="ringContainer"></div>
+
+<!-- Surprise Gift Popup -->
+<div class="popup" id="giftPopup">
+    <h2>🎁 Surprise for you!</h2>
+    <p>You just won unlimited hugs & kisses forever 💋💖</p>
+    <button onclick="closePopup()">Aww 🥰</button>
+</div>
+
+<!-- Music -->
+<audio autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
+</audio>
+
+<script>
+
+function sayYes() {
+    document.getElementById("question").innerHTML =
+    "I love you matuu 💖🥰";
+    document.getElementById("buttons").style.display = "none";
+
+    createFireworks();
+    showRing();
+
+    setTimeout(() => {
+        document.getElementById("giftPopup").style.display = "block";
+    }, 1500);
+}
+
+function showRing() {
+    const ring = document.createElement("div");
+    ring.className = "ring";
+    ring.innerHTML = "💍";
+    document.getElementById("ringContainer").appendChild(ring);
+}
+
+function closePopup() {
+    document.getElementById("giftPopup").style.display = "none";
+}
+
+function moveNo() {
+    var button = document.getElementById("noBtn");
+    var x = Math.random() * (window.innerWidth - 100);
+    var y = Math.random() * (window.innerHeight - 50);
+    button.style.left = x + "px";
+    button.style.top = y + "px";
+}
+
+// Floating hearts
+setInterval(function() {
+    var heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(function() {
+        heart.remove();
+    }, 6000);
+}, 300);
+
+// Fireworks
+function createFireworks() {
+    for (let i = 0; i < 80; i++) {
+        let particle = document.createElement("div");
+        particle.className = "particle";
+        particle.style.background = randomColor();
+        particle.style.left = window.innerWidth / 2 + "px";
+        particle.style.top = window.innerHeight / 2 + "px";
+
+        let x = (Math.random() - 0.5) * 600 + "px";
+        let y = (Math.random() - 0.5) * 600 + "px";
+        particle.style.setProperty('--x', x);
+        particle.style.setProperty('--y', y);
+
+        document.body.appendChild(particle);
+        setTimeout(() => particle.remove(), 1000);
+    }
+}
+
+function randomColor() {
+    const colors = ["#ff1493", "#ffd700", "#00ffff", "#ff4500", "#ffffff"];
+    return colors[Math.floor(Math.random() * colors.length)];
+}
+
+</script>
+
+</body>
+</html>
